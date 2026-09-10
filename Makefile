@@ -45,8 +45,10 @@ gen:  ## regenerate C++ and Python bindings from proto/
 gen-check: gen  ## REQ-CON-010: regeneration must produce a clean git diff
 	@git diff --exit-code -- $(PY_OUT) $(CPP_OUT) \
 	  || (echo "FAIL: generated bindings are stale; commit the result of 'make gen'" && exit 1)
-	@git ls-files --others --exclude-standard --error-unmatch $(PY_OUT) $(CPP_OUT) >/dev/null 2>&1 \
-	  && (echo "FAIL: generation produced untracked files; commit them" && exit 1) || true
+	@test -z "$$(git ls-files --others --exclude-standard -- $(PY_OUT) $(CPP_OUT))" || ( \
+	    echo "FAIL: generation produced untracked bindings; commit them:"; \
+	    git ls-files --others --exclude-standard -- $(PY_OUT) $(CPP_OUT); \
+	    exit 1)
 	@echo "generation is deterministic and committed"
 
 # ── static checks ────────────────────────────────────────────────────────────
