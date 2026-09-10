@@ -1,0 +1,100 @@
+# Declared third-party dependencies for r360-contracts.
+#
+# Every package installed by the gate image must appear here with its exact pinned
+# version and license before the gate goes green (tools/license_inventory.py --check).
+# Reuse over reimplementation is required; declaring what we reuse is the price.
+
+[dependency.build-essential]
+version = "12.9"
+license = "GPL-3.0-or-later (toolchain; GCC runtime exception applies to output)"
+why = "C++20 compiler and linker for the generated bindings and the contract tool"
+
+[dependency.cmake]
+version = "3.25.1-1"
+license = "BSD-3-Clause"
+why = "builds the generated C++ bindings and the cross-language contract tool"
+
+[dependency.clang-format]
+version = "1:14.0-55.7~deb12u1"
+license = "Apache-2.0 WITH LLVM-exception"
+why = "formatting gate for hand-written C++"
+
+[dependency.protobuf-compiler]
+version = "3.21.12-3+deb12u1"
+license = "BSD-3-Clause"
+why = "generates C++ bindings; pinned because generated output must be reproducible"
+
+[dependency.libprotobuf-dev]
+version = "3.21.12-3+deb12u1"
+license = "BSD-3-Clause"
+why = "C++ Protobuf runtime the generated bindings compile against"
+
+[dependency.protobuf-compiler-grpc]
+version = "1.51.1-3+b1"
+license = "Apache-2.0"
+why = "generates C++ gRPC service stubs for the control plane"
+
+[dependency."libgrpc++-dev"]
+version = "1.51.1-3+b1"
+license = "Apache-2.0"
+why = "C++ gRPC runtime the generated service stubs compile against"
+
+[dependency.python3]
+version = "3.11.2-1+b1"
+license = "PSF-2.0"
+why = "interpreter for generation tooling and the Python half of the round trip"
+
+[dependency.python3-venv]
+version = "3.11.2-1+b1"
+license = "PSF-2.0"
+why = "Debian interpreter is externally managed; tooling installs into a venv"
+
+[dependency.pkg-config]
+version = "unpinned"
+license = "GPL-2.0-or-later"
+why = "locates the gRPC C++ libraries for CMake; utility, not output-affecting"
+
+[dependency.make]
+version = "unpinned"
+license = "GPL-3.0-or-later"
+why = "runs the gate targets inside the container; utility, not output-affecting"
+
+[dependency.git]
+version = "unpinned"
+license = "GPL-2.0"
+why = "clean-diff check for deterministic generation; utility, not output-affecting"
+
+[dependency.ca-certificates]
+version = "unpinned"
+license = "MPL-2.0 and GPL-2.0-or-later"
+why = "TLS trust store for package installation; utility, not output-affecting"
+
+[dependency.protobuf]
+version = "4.25.3"
+license = "BSD-3-Clause"
+why = "Python Protobuf runtime for the Python half of the round trip"
+
+[dependency.grpcio]
+version = "1.62.2"
+license = "Apache-2.0"
+why = "Python gRPC runtime, matched to the generator that produces the stubs"
+
+[dependency.grpcio-tools]
+version = "1.62.2"
+license = "Apache-2.0"
+why = "generates Python bindings; bundles the protoc matching the 4.25 runtime"
+
+[dependency.pytest]
+version = "8.2.2"
+license = "MIT"
+why = "test runner for round-trip, compatibility, and boundary tests"
+
+[dependency.ruff]
+version = "0.5.7"
+license = "MIT"
+why = "format and lint gate for hand-written Python"
+
+[dependency.mypy]
+version = "1.10.1"
+license = "MIT"
+why = "strict type gate for hand-written Python"

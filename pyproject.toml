@@ -1,0 +1,29 @@
+# Tooling configuration for r360-contracts. There is no Python package to install here;
+# the repository ships generated bindings plus the tools that produce and check them.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["generated"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+exclude = ["generated"]
+
+[[tool.mypy.overrides]]
+module = ["google.protobuf.*", "grpc", "grpc.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Generated bindings are checked by the compiler and the round-trip tests, not by mypy.
+module = ["r360.*", "r360_contract_version"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

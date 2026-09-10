@@ -1,0 +1,20 @@
+{
+  "diagnostic_id": "diag-sess-0001-0002",
+  "session_id": "sess-0001",
+  "stream_id": "stream-0001",
+  "source_id": "soapy:driver=uhd",
+  "sensor_id": "sensor-alpha",
+  "code": "SAMPLE_GAP",
+  "severity": "DIAGNOSTIC_ERROR",
+  "message": "receive overflow reported by the driver; sample range lost",
+  "sample_range": {"first_sample_index": "1048576", "last_sample_index": "1050623"},
+  "time": {
+    "event_time": "2026-09-09T12:01:00Z",
+    "ingest_time": "2026-09-09T12:01:00.002000Z"
+  },
+  "dropped_sample_count": "2048",
+  "provenance": {
+    "processor_name": "r360-rf-evidence",
+    "processor_version": "0.1.0"
+  }
+}

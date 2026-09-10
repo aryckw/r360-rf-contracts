@@ -1,0 +1,30 @@
+{
+  "evidence_id": "ev-RF-999-000001",
+  "observation": {
+    "observation_id": "obs-RF-999-000001",
+    "source_id": "sigmf:fixtures/RF-999-unmodelled",
+    "sensor_id": "sensor-alpha",
+    "time": {
+      "event_time": "2026-09-09T12:04:00Z",
+      "ingest_time": "2026-09-09T12:04:00.031000Z",
+      "logical_time_ns": "240000000000"
+    },
+    "capture_id": "RF-999-unmodelled",
+    "correlation_id": "corr-0009"
+  },
+  "evidence_type": "NOVEL_RF_BEHAVIOR",
+  "novelty": {
+    "known_class_confidence": 0.11,
+    "novelty_score": 0.93,
+    "decision": "NOVELTY_UNKNOWN",
+    "cluster_candidate_id": "cluster-0007"
+  },
+  "confidence": 0.11,
+  "provenance": {
+    "processor_name": "r360-rf-evidence",
+    "processor_version": "0.1.0",
+    "model_id": "openset-embedding",
+    "model_version": "0.0.0-placeholder",
+    "signature_library_version": "0.0.0-empty"
+  }
+}

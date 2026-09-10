@@ -1,0 +1,14 @@
+{
+  "outcome_id": "out-0001",
+  "outcome_type": "RF_ASSESSMENT",
+  "episode_id": "epi-0001",
+  "assessment": "Pulsed emission observed in the engagement window; emitter identity unknown.",
+  "confidence": 0.58,
+  "supporting_evidence_ids": ["ev-RF-002-000017", "ev-RF-002-000018"],
+  "contradicting_evidence_ids": ["ev-RF-999-000001"],
+  "provenance": {
+    "processor_name": "r360-reasoning",
+    "processor_version": "0.1.0",
+    "configuration_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  }
+}

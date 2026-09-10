@@ -1,0 +1,50 @@
+{
+  "evidence_id": "ev-RF-002-000017",
+  "observation": {
+    "observation_id": "obs-RF-002-000017",
+    "source_id": "sigmf:fixtures/RF-002-basic-pulse",
+    "sensor_id": "sensor-alpha",
+    "time": {
+      "event_time": "2026-09-09T12:00:03.500000Z",
+      "ingest_time": "2026-09-09T12:00:03.512000Z",
+      "logical_time_ns": "3500000000"
+    },
+    "capture_id": "RF-002-basic-pulse",
+    "correlation_id": "corr-0001",
+    "scenario_id": "SC-0001",
+    "session_id": "sess-0001"
+  },
+  "evidence_type": "PULSE_DETECTION",
+  "features": [
+    {
+      "name": "pulse_width",
+      "numeric_value": 1.0e-05,
+      "unit": "s",
+      "confidence": 0.94,
+      "method": "pulse.threshold.v1",
+      "source_detection_ids": ["det-000017"]
+    },
+    {
+      "name": "center_frequency",
+      "numeric_value": 3200000000.0,
+      "unit": "Hz",
+      "confidence": 0.88,
+      "method": "fft.peak.v1",
+      "source_detection_ids": ["det-000017"]
+    },
+    {
+      "name": "pulse_index",
+      "integer_value": "17",
+      "method": "pulse.group.v1"
+    }
+  ],
+  "confidence": 0.91,
+  "provenance": {
+    "processor_name": "r360-rf-evidence",
+    "processor_version": "0.1.0",
+    "configuration_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "producer_git_sha": "0000000000000000000000000000000000000000"
+  },
+  "related_evidence_ids": ["ev-RF-002-000016"],
+  "sample_range": {"first_sample_index": "3500000", "last_sample_index": "3500099"}
+}

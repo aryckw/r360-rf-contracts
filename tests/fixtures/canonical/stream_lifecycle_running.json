@@ -1,0 +1,19 @@
+{
+  "event_id": "life-sess-0001-0003",
+  "session_id": "sess-0001",
+  "stream_id": "stream-0001",
+  "capture_uri": "file:///corpus/RF-002-basic-pulse/capture.sigmf-meta",
+  "state": "STREAM_RUNNING",
+  "previous_state": "STREAM_READY",
+  "time": {
+    "event_time": "2026-09-09T12:00:00Z",
+    "ingest_time": "2026-09-09T12:00:00.004000Z",
+    "logical_time_ns": "0"
+  },
+  "samples_processed": "0",
+  "samples_total": "500000",
+  "provenance": {
+    "processor_name": "r360-rf-evidence",
+    "processor_version": "0.1.0"
+  }
+}

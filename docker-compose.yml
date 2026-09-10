@@ -1,0 +1,21 @@
+# r360-contracts — containerized execution.
+#
+#   docker compose run --rm gate     the authoritative gate (or: .\gate.ps1)
+#   docker compose run --rm shell    interactive shell in the same image
+name: r360-contracts
+
+x-base: &base
+  build:
+    context: .
+  volumes:
+    - .:/work
+  working_dir: /work
+
+services:
+  gate:
+    <<: *base
+    command: ["make", "gate"]
+
+  shell:
+    <<: *base
+    command: ["bash"]

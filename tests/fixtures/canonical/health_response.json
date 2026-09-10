@@ -1,0 +1,12 @@
+{
+  "service_name": "r360-rf-evidence",
+  "status": "SERVING",
+  "service_version": "0.1.0",
+  "contract_version": "1.0.0-alpha.1",
+  "producer_git_sha": "0000000000000000000000000000000000000000",
+  "time": {
+    "event_time": "2026-09-09T12:00:00Z",
+    "ingest_time": "2026-09-09T12:00:00Z"
+  },
+  "session_id": "sess-0001"
+}
