@@ -1,0 +1,19 @@
+# Additive R360 wire packages (D1 r360.source.v1, D-CAT r360.catalog.v1): canonical home since R360-DF-WP-003.
+# Their own versions and digests, beside and never inside the frozen five-package tree under proto/
+# (proto_tree_sha256 b4ec52b6589daf57ba2d92428b5ef06504a9748b018be02580756acf5b444356), so contracts.lock and the
+# frozen tag are unaffected. sha256 is over the .proto bytes with CRLF normalized to LF. Consumers vendor a file
+# byte for byte and record this revision and digest (the-readiness-360 docs/architecture/data-fabric/proto,
+# r360-reasoning contracts-additive.lock); r360-integration tools/stack_lock.py checks they agree.
+# A change to a .proto changes its digest; a wire change also bumps its version (docs/VERSIONING.md).
+# source.proto keeps its WP-2 header bytes unchanged so that no consumer re-vendors for a comment.
+format_version = 1
+
+[packages."r360.source.v1"]
+version = "1.0.0-alpha.1"
+path = "r360/source/v1/source.proto"
+sha256 = "301b0cbcf60d631716e331010c9dd4c06788bb94bfa13c03c6a22834cdf68437"
+
+[packages."r360.catalog.v1"]
+version = "0.3.0-alpha.1"
+path = "r360/catalog/v1/catalog.proto"
+sha256 = "87eb4b88f77105a8c855f86af18a1499ff54da154bd3dd8092fd91f81e6c389b"
