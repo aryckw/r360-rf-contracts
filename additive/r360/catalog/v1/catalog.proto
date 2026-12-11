@@ -1,0 +1,148 @@
+// r360.catalog.v1 — additive, read-only evidence catalog (D-CAT, 2026-12-07).
+// Canonical in r360-rf-contracts additive/ (R360-DF-WP-003), beside and never inside the frozen tree
+// (b4ec52b6…); r360.service.v1 is not touched. Version and digest: additive-contracts.lock there; consumers
+// vendor this file byte for byte with the same lock entry. Implemented by the-readiness-360
+// src/fabric_catalog/: GetIngestProgress and GetHealth (R360-DF-WP-002), ListCaptures, QueryEvidence and
+// GetEvidence (R360-DF-WP-003; the service's HTTP edge E7 is their Phase 0 caller). Every call except
+// GetHealth carries the caller's catalog contract version in gRPC metadata `r360-catalog-contract-version`;
+// a missing or different value is refused FAILED_PRECONDITION. A request outside catalog-request-v1 is
+// INVALID_ARGUMENT (fabric-edges.md#E6).
+// Field contracts: catalog-request-v1, catalog-query-response-v1, ingest-progress-v1 and service-health-v1
+// schemas, mapped by the rules stated in ../../source/v1/source.proto. Map-typed JSON objects
+// (rejected_by_reason) are messages with one field per key.
+syntax = "proto3";
+
+package r360.catalog.v1;
+
+// Domain status travels in the response body; the RPC itself returns gRPC OK. Only transport
+// failures use gRPC codes: UNAVAILABLE (service down) and DEADLINE_EXCEEDED (5 s, E6).
+service Catalog {
+  rpc ListCaptures(CatalogRequest) returns (CatalogResponse);    // operation = list_captures
+  rpc QueryEvidence(CatalogRequest) returns (CatalogResponse);   // operation = query_evidence
+  rpc GetEvidence(CatalogRequest) returns (CatalogResponse);     // operation = get_evidence
+  rpc GetIngestProgress(IngestProgressRequest) returns (IngestProgress);  // E4-COMPLETION
+  rpc GetHealth(HealthRequest) returns (ServiceHealth);                     // WP-2, criterion 2.15
+}
+
+// Field contract: service-health-v1.schema.json. Mirrors r360.service.v1.HealthResponse's identity
+// fields (that package is frozen and not imported here) and adds the additive source contract version.
+message HealthRequest {}
+
+message ServiceHealth {
+  string health_version = 1;           // "service-health-v1"
+  string service_name = 2;
+  string status = 3;                   // SERVING | NOT_SERVING
+  string service_version = 4;
+  string contract_version = 5;         // r360.catalog.v1 version from additive-contracts.lock
+  string source_contract_version = 6;  // r360.source.v1 version from additive-contracts.lock
+  string producer_git_sha = 7;         // build revision, or "unknown"; never invented
+}
+
+message CatalogRequest {
+  string operation = 1;               // list_captures | query_evidence | get_evidence
+  string session_id = 2;
+  optional string capture_id = 3;
+  optional string evidence_class = 4; // source | derived | rf | model_output
+  optional string from_utc = 5;
+  optional string to_utc = 6;
+  uint32 limit = 7;
+  optional string page_token = 8;
+  optional string evidence_id = 9;
+}
+
+message ProvenanceLink {
+  string from_id = 1;
+  string to_id = 2;
+  string relation = 3;
+}
+
+message ExecutionStep {
+  string step = 1;
+  string finished_utc = 2;
+  string result = 3;
+}
+
+message ExecutionHistory {
+  repeated ExecutionStep steps = 1;   // JSON array; absent message <-> JSON null
+}
+
+message CatalogItem {
+  string evidence_id = 1;
+  string evidence_class = 2;
+  string observed_utc = 3;
+  optional string source_evidence_id = 4;
+  optional string artifact_locator = 5;
+  optional string artifact_sha256 = 6;
+  optional string capture_id = 7;
+  optional string manifest_sha256 = 8;
+  repeated ProvenanceLink provenance_chain = 9;
+  optional string model_identity = 10;
+  optional string model_version = 11;
+  optional string config_sha256 = 12;
+  optional string git_sha = 13;
+  optional string image_digest = 14;
+  optional double confidence = 15;
+  ExecutionHistory execution_history = 16;
+  string evidence_state = 17;         // live | stale
+  optional string attestation = 18;   // receiver_observed | producer_attested; null for non-source
+  optional string entity_id = 19;
+  optional string decoder_revision = 20;  // source: receiver.decoder_revision (producer identity)
+  optional string source_input = 21;
+}
+
+message CaptureSummary {
+  string capture_id = 1;
+  string manifest_sha256 = 2;
+  uint64 record_count = 3;
+}
+
+message CatalogResponse {
+  string session_id = 1;
+  string generated_utc = 2;
+  optional string page_token = 3;
+  string status = 4;                  // ok | empty | unavailable | unauthorized | integrity_error
+  repeated CatalogItem items = 5;
+  repeated CaptureSummary captures = 6;
+  CatalogRequest request = 7;
+}
+
+message IngestProgressRequest {
+  string session_id = 1;
+  string capture_id = 2;
+  string ingest_attempt_id = 3;
+  string capture_sha256 = 4;       // the digest the attempt published (F32)
+}
+
+message RejectedByReason {
+  uint64 UNKNOWN_CAPTURE = 1;
+  uint64 CAPTURE_DIGEST_MISMATCH = 2;
+  uint64 SESSION_MISMATCH = 3;
+  uint64 SOURCE_EVIDENCE_CONFLICT = 4;
+  uint64 INVALID_PAYLOAD = 5;
+}
+
+// Capture-record refusals for (session_id, capture_id); a capture record carries no attempt (criterion 2.8).
+message CaptureRejectedByReason {
+  uint64 INVALID_PAYLOAD = 1;
+  uint64 SESSION_MISMATCH = 2;
+  uint64 CAPTURE_RECORD_CONFLICT = 3;
+}
+
+message IngestProgress {
+  string progress_version = 1;
+  string ingest_attempt_id = 2;
+  string capture_id = 3;
+  string session_id = 4;
+  string status = 5;                  // ok | unauthorized | unavailable
+  bool capture_stored = 6;
+  uint64 receipts = 7;
+  uint64 rejected = 8;
+  RejectedByReason rejected_by_reason = 9;
+  string as_of_utc = 10;
+  string capture_sha256 = 11;      // echo of the request (F32)
+  // Capture-record refusals with a usable identity, for this capture_id in this session (2.8).
+  CaptureRejectedByReason capture_rejected_by_reason = 12;
+  // Refusals on this session's topics with no usable capture/attempt identity: unparseable payloads, or
+  // parsed ones with an empty ID or a session that is not one topic level (2.8, ICD E4 Attribution).
+  uint64 session_unattributed_rejected = 13;
+}

@@ -41,3 +41,11 @@ Not permitted:
 `tests/fixtures/golden/*.bin` are the approved wire bytes for the current contract
 version. They are regenerated only by `make fixtures-write`, and only as a deliberate,
 ADR-recorded act.
+
+## Additive packages (ADR-0010)
+
+`additive/` holds wire packages that are not part of the frozen five-package tree under `proto/`:
+`r360.source.v1` and `r360.catalog.v1` (R360 data fabric, R360-DF-WP-003). Each has its own version and
+digest in `additive/additive-contracts.lock`. They are not in `proto_tree_sha256`, not in `contracts.lock`
+and not generated here; consumers vendor them byte for byte with the lock entry. The rules above apply to
+each package on its own version.
